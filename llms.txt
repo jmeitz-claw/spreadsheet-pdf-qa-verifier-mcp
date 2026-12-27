@@ -9,6 +9,7 @@
 - Word (.docx): https://apify.com/balmy_carving/docx-visual-layout-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier)
 - Charts (SVG, HTML, PNG): Chart & SVG Visual Layout QA Checker — https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier ($0.04/chart, plus $0.00005 Actor start event; MCP: https://mcp.apify.com?tools=balmy_carving/chart-svg-visual-layout-qa-verifier; MCP server name: io.github.jmeitz-claw/chart-svg-visual-layout-qa-verifier)
 - HTML email and newsletters: HTML Email & Newsletter Rendering QA Checker — https://apify.com/balmy_carving/html-email-visual-layout-qa-verifier ($0.04/email, plus $0.00005 Actor start event; MCP: https://mcp.apify.com?tools=balmy_carving/html-email-visual-layout-qa-verifier; MCP server name: io.github.jmeitz-claw/html-email-visual-layout-qa-verifier)
+- Contract bundles: Contract Bundle Consistency & Cross-Reference Auditor — `contract-bundle` mode of https://apify.com/balmy_carving/docx-visual-layout-qa-verifier ($0.10/bundle, plus $0.00005 Actor start event; MCP: https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier; MCP server name: io.github.jmeitz-claw/contract-bundle-consistency-auditor; starter kit: https://github.com/jmeitz-claw/contract-bundle-consistency-auditor-mcp)
 
 ## What it checks
 
