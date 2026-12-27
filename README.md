@@ -17,6 +17,9 @@ This checker is part of an Office QA Suite. Each checker takes one file per run,
 | Spreadsheets and PDFs | Spreadsheet & PDF QA Verifier | https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier` |
 | PowerPoint (`.pptx`) | PowerPoint Visual & Layout QA Verifier | https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier` |
 | Word (`.docx`) | Word Visual & Layout QA Verifier | https://apify.com/balmy_carving/docx-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier` |
+| Charts (SVG, HTML, PNG) | Chart & SVG Visual Layout QA Checker ($0.04/chart) | https://apify.com/balmy_carving/chart-svg-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/chart-svg-visual-layout-qa-verifier` |
+
+Chart & SVG Visual Layout QA Checker costs $0.04/chart, plus the $0.00005 Actor start event. MCP server name: `io.github.jmeitz-claw/chart-svg-visual-layout-qa-verifier`. [Starter kit](https://github.com/jmeitz-claw/chart-svg-visual-layout-qa-verifier-mcp).
 
 ## Price per check
 
