@@ -1,0 +1,301 @@
+{
+  "name": "Spreadsheet & PDF QA Verifier",
+  "description": "Checks AI-generated Excel (.xlsx) and PDF files before they reach a person: LibreOffice formula recalculation, formula-error and print-layout checks, and PDF blank-page and corruption checks. Returns a JSON pass, warn, or fail report. This card is a discovery document. The service is reached through the Apify MCP server or the Apify REST API listed in x-access; it does not expose a native A2A protocol endpoint.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier",
+      "protocolBinding": "MCP-STREAMABLE-HTTP",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://api.apify.com/v2/actors/balmy_carving~spreadsheet-pdf-qa-verifier/run-sync-get-dataset-items",
+      "protocolBinding": "APIFY-REST",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "balmy_carving",
+    "url": "https://apify.com/balmy_carving"
+  },
+  "version": "0.0.6",
+  "documentationUrl": "https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "apifyBearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "Apify API token, or a prepaid spend-capped token bought by an agent from Apify AGI. MCP clients can use Apify OAuth sign-in instead."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "apifyBearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "verify-xlsx",
+      "name": "Verify an Excel workbook",
+      "description": "Recalculates formulas with LibreOffice and reports formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #NULL!) with sheet and cell, plus print-layout warnings. Price: $0.03 per verified .xlsx (xlsx-checked) plus the $0.00005 Actor start event.",
+      "tags": [
+        "xlsx",
+        "excel",
+        "spreadsheet",
+        "formula-errors",
+        "qa",
+        "verification"
+      ],
+      "examples": [
+        "{\"fileUrl\": \"https://example.com/reports/quarterly-budget.xlsx\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "verify-pdf",
+      "name": "Verify a PDF document",
+      "description": "Reports unreadable, corrupt, password-protected, or zero-page PDFs as errors, and blank pages, render failures, and clipped content. Price: $0.02 per verified .pdf (pdf-checked) plus the $0.00005 Actor start event.",
+      "tags": [
+        "pdf",
+        "blank-page",
+        "corrupt-pdf",
+        "qa",
+        "verification"
+      ],
+      "examples": [
+        "{\"fileName\": \"report.pdf\", \"fileBase64\": \"<base64 PDF bytes>\"}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ],
+  "x-a2aCardNote": "Field names follow the A2A Agent Card JSON (camelCase). supportedInterfaces entries use non-core protocolBinding values because the callable endpoints are MCP and Apify REST, not A2A JSONRPC, GRPC, or HTTP+JSON. The current A2A well-known path is /.well-known/agent-card.json; this file is also copied there.",
+  "x-access": {
+    "apifyStore": "https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier",
+    "mcp": {
+      "url": "https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier",
+      "transport": "streamable-http",
+      "toolName": "balmy_carving--spreadsheet-pdf-qa-verifier",
+      "auth": "Apify OAuth sign-in, or Authorization: Bearer <Apify API token or Apify AGI prepaid token>"
+    },
+    "rest": {
+      "method": "POST",
+      "url": "https://api.apify.com/v2/actors/balmy_carving~spreadsheet-pdf-qa-verifier/run-sync-get-dataset-items",
+      "auth": "Authorization: Bearer <Apify API token or Apify AGI prepaid token>",
+      "body": "The Actor input JSON"
+    }
+  },
+  "x-pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "platformCostsIncluded": true,
+    "events": [
+      {
+        "event": "xlsx-checked",
+        "priceUsd": 0.03,
+        "when": "Once per verified .xlsx workbook, after the report is saved."
+      },
+      {
+        "event": "pdf-checked",
+        "priceUsd": 0.02,
+        "when": "Once per verified .pdf document, after the report is saved."
+      },
+      {
+        "event": "apify-actor-start",
+        "priceUsd": 0.00005,
+        "when": "When the Actor starts (one event per GB of memory, minimum one)."
+      }
+    ],
+    "notChargedPerFile": [
+      "Input rejected as INPUT_UNSUPPORTED_TYPE or INPUT_TOO_LARGE",
+      "Invalid run input (run fails before a report is written)"
+    ],
+    "pricingUrl": "https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier/pricing"
+  },
+  "x-inputSchema": {
+    "type": "object",
+    "description": "Provide exactly one of fileUrl or fileBase64.",
+    "properties": {
+      "fileUrl": {
+        "type": "string",
+        "description": "Public https URL of an .xlsx or .pdf file."
+      },
+      "fileBase64": {
+        "type": "string",
+        "description": "Base64-encoded file content. Use instead of fileUrl."
+      },
+      "fileName": {
+        "type": "string",
+        "description": "Required with fileBase64 to detect type, e.g. report.xlsx."
+      },
+      "checks": {
+        "type": "array",
+        "description": "Subset of checks to run. Default: all.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "recalculate",
+            "formula_errors",
+            "print_layout",
+            "pdf_render"
+          ]
+        }
+      },
+      "maxBytes": {
+        "type": "integer",
+        "default": 10485760,
+        "description": "Reject larger files."
+      },
+      "maxPages": {
+        "type": "integer",
+        "default": 200,
+        "description": "Maximum allowed PDF page count (PDFs with more pages are rejected as INPUT_TOO_LARGE)."
+      },
+      "failOnWarnings": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, treat layout or blank-page warnings as a failed verification."
+      }
+    },
+    "required": []
+  },
+  "x-outputSchema": {
+    "type": "object",
+    "description": "One dataset item per checked file. The same JSON is stored as the OUTPUT key-value record.",
+    "properties": {
+      "reportVersion": {
+        "type": "string"
+      },
+      "engineVersion": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "warn",
+          "fail"
+        ]
+      },
+      "file": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "xlsx",
+              "pdf"
+            ]
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer"
+          }
+        }
+      },
+      "summary": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "integer"
+          },
+          "warnings": {
+            "type": "integer"
+          },
+          "info": {
+            "type": "integer"
+          },
+          "sheetsChecked": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "pagesChecked": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "formulasChecked": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "info"
+              ]
+            },
+            "location": {
+              "type": "object"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "formula": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "notChecked": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "checksRun": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "runId": {
+        "type": "string"
+      }
+    }
+  }
+}
