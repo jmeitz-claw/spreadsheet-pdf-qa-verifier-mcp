@@ -8,6 +8,16 @@ Verify AI-generated Excel (`.xlsx`) and PDF files before they reach a person. Th
 
 This repository contains integration instructions and discovery files only. The checker itself runs on Apify.
 
+## Office QA Suite
+
+This checker is part of an Office QA Suite. Each checker takes one file per run, accepts a public HTTPS URL or base64, and returns a JSON `pass`, `warn`, or `fail` report.
+
+| Format | Checker | Store listing | MCP endpoint |
+| --- | --- | --- | --- |
+| Spreadsheets and PDFs | Spreadsheet & PDF QA Verifier | https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier` |
+| PowerPoint (`.pptx`) | PowerPoint Visual & Layout QA Verifier | https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier` |
+| Word (`.docx`) | Word Visual & Layout QA Verifier | https://apify.com/balmy_carving/docx-visual-layout-qa-verifier | `https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier` |
+
 ## Price per check
 
 Pay-per-event. Platform usage costs are included in these prices.

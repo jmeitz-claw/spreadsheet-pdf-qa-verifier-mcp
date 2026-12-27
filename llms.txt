@@ -2,6 +2,12 @@
 
 > Checks AI-generated Excel (.xlsx) and PDF files before they reach a person and returns a JSON pass/warn/fail report. Runs on Apify as pay-per-event: $0.03 per verified .xlsx, $0.02 per verified .pdf, plus $0.00005 Actor start. Platform costs included.
 
+## Office QA Suite
+
+- Spreadsheets and PDFs: https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier)
+- PowerPoint (.pptx): https://apify.com/balmy_carving/pptx-visual-layout-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/pptx-visual-layout-qa-verifier)
+- Word (.docx): https://apify.com/balmy_carving/docx-visual-layout-qa-verifier (MCP: https://mcp.apify.com?tools=balmy_carving/docx-visual-layout-qa-verifier)
+
 ## What it checks
 
 - .xlsx: LibreOffice formula recalculation; formula errors #REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #NULL! with sheet and cell; print-layout overflow and print-area warnings.
